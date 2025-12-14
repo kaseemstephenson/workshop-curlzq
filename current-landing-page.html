@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LSEO_AI | The Future of Search</title>
+  <style>
+    /* --- RESET & TYPOGRAPHY --- */
+    :root {
+      --navy: #080B53;
+      --teal: #35A698;
+      --gold: #F2C94C;
+      --off-white: #FDFDFD;
+      --ink: #000000;
+      --line-weight: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--off-white);
+      color: var(--navy);
+      overflow-x: hidden;
+      line-height: 1.2;
+    }
+
+    /* --- MASSIVE TYPOGRAPHY --- */
+    h1, h2, h3, h4 {
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+    }
+
+    .editorial-h1 {
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      margin-bottom: 2rem;
+      color: var(--navy);
+    }
+
+    .editorial-h2 {
+      font-size: clamp(3rem, 6vw, 5rem);
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .editorial-p {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      line-height: 1.6;
+      max-width: 60ch;
+      letter-spacing: -0.02em;
+      color: #334155;
+    }
+
+    /* --- UTILITIES --- */
+    .rule-line {
+      width: 100%;
+      height: var(--line-weight);
+      background: var(--ink);
+      margin: 0;
+      border: none;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    .bg-navy { background-color: var(--navy); color: white; }
+    .bg-white { background-color: white; }
+
+    /* --- TAPE STRIP (MARQUEE) --- */
+    .tape-strip {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 1rem 0;
+      white-space: nowrap;
+      overflow: hidden;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-top: var(--line-weight) solid var(--ink);
+      border-bottom: var(--line-weight) solid var(--ink);
+      position: relative;
+      z-index: 10;
+    }
+
+    .tape-content {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* --- HERO SECTION --- */
+    .hero-wrapper {
+      position: relative;
+      padding-top: 5vh;
+      overflow: hidden;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-text-col {
+      padding-left: 5%;
+      z-index: 2;
+    }
+
+    .hero-img-col {
+      position: relative;
+    }
+
+    /* Asymmetric Bleed */
+    .hero-img-col img {
+      width: 120%;
+      max-width: none;
+      height: auto;
+      display: block;
+      transform: translateX(5%);
+      border: var(--line-weight) solid var(--navy);
+      box-shadow: -20px 20px 0px var(--teal);
+    }
+
+    /* --- PULSE WIDGET (NEW) --- */
+    .pulse-widget {
+      margin-top: 3rem;
+      background: white;
+      border: var(--line-weight) solid var(--navy);
+      padding: 2rem;
+      box-shadow: 8px 8px 0 var(--gold);
+      max-width: 500px;
+    }
+    
+    .pulse-label {
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      display: block;
+      color: var(--teal);
+    }
+
+    .pulse-input-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pulse-input {
+      flex: 1;
+      padding: 1rem;
+      border: 2px solid var(--navy);
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+    }
+
+    .btn-brutal {
+      background: var(--navy);
+      color: white;
+      padding: 1rem 2rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 1rem;
+      border: 2px solid var(--navy);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-brutal:hover {
+      background: transparent;
+      color: var(--navy);
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--teal);
+    }
+
+    /* --- TEXT SECTION (MANIFESTO) --- */
+    .manifesto-section {
+      padding: 6rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      border-bottom: var(--line-weight) solid var(--ink);
+    }
+
+    .manifesto-title h2 {
+      font-size: 4rem;
+      color: var(--navy);
+    }
+
+    .manifesto-list {
+      list-style: none;
+    }
+
+    .manifesto-list li {
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--gold);
+      padding-left: 1.5rem;
+    }
+
+    .manifesto-list h4 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* --- FEATURES (EDITORIAL GRID) --- */
+    .features-section {
+      background: white;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      padding: 6rem 5%;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: center;
+    }
+    
+    .feature-row:last-child {
+      border-bottom: none;
+    }
+
+    .feature-row:nth-child(even) {
+      grid-template-columns: 1.5fr 1fr;
+    }
+    .feature-row:nth-child(even) .feature-text {
+      order: 2;
+    }
+    .feature-row:nth-child(even) .feature-visual {
+      order: 1;
+    }
+
+    .feature-visual {
+      position: relative;
+      overflow: hidden;
+      border: var(--line-weight) solid var(--ink);
+    }
+
+    .feature-visual img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .feature-text h3 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .feature-row:hover .feature-visual img {
+      transform: scale(1.05);
+    }
+
+    .feature-row:hover .feature-text h3 {
+      color: var(--teal);
+    }
+
+    .feature-number {
+      font-size: 1rem;
+      font-family: 'Courier New', monospace;
+      color: var(--teal);
+      margin-bottom: 1rem;
+      display: block;
+      font-weight: bold;
+    }
+
+    /* --- LOGO GRID --- */
+    .logo-marquee {
+      padding: 3rem 5%;
+      border-bottom: var(--line-weight) solid var(--ink);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: #fafafa;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    
+    .client-logo {
+      height: 40px !important; 
+      width: auto !important;  
+      max-width: 200px !important; 
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.6;
+      transition: 0.3s;
+    }
+    
+    .client-logo:hover {
+      filter: none;
+      opacity: 1;
+    }
+
+    /* --- AUDIENCE (3 COLUMNS) --- */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: var(--line-weight) solid var(--ink);
+    }
+
+    .aud-col {
+      padding: 4rem;
+      border-right: 1px solid var(--ink);
+      background: var(--off-white);
+    }
+    .aud-col:last-child { border-right: none; }
+
+    .aud-title {
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      border-bottom: 4px solid var(--gold);
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* --- FOOTER --- */
+    .trial-section {
+      background: var(--navy);
+      color: white;
+      padding: 8rem 5%;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trial-section h2 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--gold);
+      margin-bottom: 2rem;
+      max-width: 15ch;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-img-col img { width: 100%; transform: none; margin-top: 2rem; box-shadow: none; }
+      .feature-row, .feature-row:nth-child(even) { grid-template-columns: 1fr; padding: 4rem 5%; }
+      .feature-row:nth-child(even) .feature-text { order: 0; }
+      .manifesto-section { grid-template-columns: 1fr; gap: 2rem; }
+      .audience-grid { grid-template-columns: 1fr; }
+      .aud-col { border-right: none; border-bottom: 1px solid var(--ink); }
+    }
+    
+    /* Animation helper */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <nav style="padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: var(--line-weight) solid var(--ink);">
+    <div style="font-weight: 900; font-size: 1.5rem; letter-spacing: -0.05em;">LSEO_AI</div>
+    <div style="font-family: 'Courier New', monospace; font-size: 0.9rem;">AI-SEARCH INTELLIGENCE</div>
+  </nav>
+
+  <section class="hero-wrapper">
+    <div class="hero-grid">
+      <div class="hero-text-col">
+        <div class="reveal">
+          <span style="background: var(--teal); color: white; padding: 4px 12px; font-weight: bold; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 2rem; display: inline-block;">
+            New Intelligence Platform
+          </span>
+          <h1 class="editorial-h1">
+            YOUR AI-SEARCH<br>ADVANTAGE<br>IS HERE
+          </h1>
+          <p class="editorial-p">
+            Understand your AI visibility, citation footprint, and answer eligibility in real time. Provide the intelligence required to compete in generative search environments.
+          </p>
+          
+          <div class="pulse-widget">
+            <span class="pulse-label">/// CHECK YOUR AI-PULSE</span>
+            <p style="font-size: 0.9rem; margin-bottom: 1rem;">Instantly see how your brand appears inside generative search.</p>
+            <div class="pulse-input-group">
+              <input type="text" class="pulse-input" placeholder="Enter your website URL">
+              <button class="btn-brutal" style="border: 2px solid var(--navy);">ANALYZE</button>
+            </div>
+          </div>
+          
+          <div style="margin-top: 2rem;">
+            <a href="#signup" class="btn-brutal">Request Early Access</a>
+          </div>
+
+        </div>
+      </div>
+      <div class="hero-img-col reveal" style="transition-delay: 0.2s;">
+        <img src="https://lseostaging.wpengine.com/wp-content/uploads/2025/11/first-thing-you-see-on-url.png" alt="LSEO AI Dashboard">
+      </div>
+    </div>
+  </section>
+
+  <div class="tape-strip">
+    <div class="tape-content">
+      AI REWRITES YOUR BRAND • REAL-TIME VISIBILITY • ANALYTICS LOST THE SIGNAL • CITATION FOOTPRINT • AI TRUST SIGNALS • GENERATIVE ENGINE OPTIMIZATION • 
+    </div>
+  </div>
+
+  <section class="logo-marquee">
+    <img src="https://cooperstrategy.com/wp-content/uploads/2025/09/CooperStrategyLogo2025-scaled-e1756929613414.png" class="client-logo" alt="Client Logo 1">
+    <img src="https://shopvox.com/wp-content/uploads/2025/10/svgviewer-output-1.svg" class="client-logo" alt="Client Logo 2">
+    <img src="https://lseostaging.wpengine.com/wp-content/uploads/2025/07/28162992-543f-4817-b26d-0ad58696aeb5.png" class="client-logo" alt="Client Logo 3">
+    <div style="font-family:'Courier New'; font-size: 0.8rem; opacity: 0.5;">3X FINALIST: SEO AGENCY OF THE YEAR</div>
+  </section>
+
+  <section class="manifesto-section reveal">
+    <div class="manifesto-title">
+      <span style="color: var(--teal); font-weight: bold;">/// THE REALITY</span>
+      <h2>THE FUTURE<br>OF SEARCH<br>IS HERE</h2>
+      <p class="editorial-p" style="margin-top: 2rem;">
+        Search evolved. Most visibility tools did not. LSEO_AI reveals this new reality so you can compete with clarity.
+      </p>
+    </div>
+    <div>
+      <ul class="manifesto-list">
+        <li>
+          <h4>AI REPLACED RANKINGS</h4>
+          <p class="editorial-p">Generative engines now produce answers, not link-based SERPs. Visibility depends on being referenced, not ranked.</p>
+        </li>
+        <li>
+          <h4>ANALYTICS LOST THE SIGNAL</h4>
+          <p class="editorial-p">GA4 hides AI-driven visits, crawls, and citations within "Direct," which removes critical visibility data.</p>
+        </li>
+        <li>
+          <h4>AI REWRITES YOUR BRAND DAILY</h4>
+          <p class="editorial-p">LLMs summarize, classify, and compare your brand in real time. This shapes perception and authority without your oversight.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule-line">
+
+  <section class="features-section" id="features">
+    
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <span class="feature-number">01 // VISIBILITY</span>
+        <h3>UNCOVER REAL-TIME<br>AI VISIBILITY</h3>
+        <p class="editorial-p">
+          <strong>Pulse</strong> is your brand’s visibility signal. It shows when and how AI engines reference you across answers and summaries. Track visibility surges, topic momentum, engine-level presence, and competitor movement.
+        </p>
+      </div>
+      <div class="feature-visual">
+        <img src="https://lseostaging.wpengine.com/wp-content/uploads/2025/11/first-thing-you-see-on-url.png" alt="Pulse Interface">
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="feature-visual">
+        <img src="https://lseostaging.wpengine.com/wp-content/uploads/2025/11/live-traffic.png" alt="Live Stream Interface">
+      </div>
+      <div class="feature-text">
+        <span class="feature-number">02 // MONITORING</span>
+        <h3>THE AI ACTIVITY<br>YOUR ANALYTICS MISS</h3>
+        <p class="editorial-p">
+          <strong>Live Stream</strong> reveals the underlying activity behind your pulse. See the AI crawls, citations, summaries, extraction events, and knowledge-building signals that GA4 hides inside "Direct."
+        </p>
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <span class="feature-number">03 // DISCOVERY</span>
+        <h3>DISCOVER PROMPTS<br>THAT DRIVE DISCOVERY</h3>
+        <p class="editorial-p">
+          <strong>Prompt Reveal</strong> uncovers the real questions, prompts, and intent patterns that lead users and AI engines to your content. Understand the intent patterns that shape how users discover your brand.
+        </p>
+      </div>
+      <div class="feature-visual">
+         <img src="https://lseostaging.wpengine.com/wp-content/uploads/2025/11/clicked-geo-doctor-history.png" alt="Prompt Reveal Interface">
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="feature-visual">
+        <img src="https://lseostaging.wpengine.com/wp-content/uploads/2025/11/clicked-geo-doctor-history.png" alt="GEO Doctor Interface">
+      </div>
+      <div class="feature-text">
+        <span class="feature-number">04 // OPTIMIZATION</span>
+        <h3>AI ANSWER<br>READINESS CHECK-UP</h3>
+        <p class="editorial-p">
+          <strong>GEO Doctor</strong> evaluates your content the way generative engines do. It examines clarity, structure, accuracy, and trust to determine whether your pages are ready to be selected as answers.
+        </p>
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <span class="feature-number">05 // AUTHORITY</span>
+        <h3>HOW AI UNDERSTANDS<br>YOUR BRAND</h3>
+        <p class="editorial-p">
+          <strong>CiteMap</strong> visualizes the entities, sources, and relationships that shape your identity inside AI engines. Use it to identify authority gaps, misinformation pathways, and competitor adjacency.
+        </p>
+      </div>
+      <div class="feature-visual">
+        <img src="https://lseostaging.wpengine.com/wp-content/uploads/2025/11/first-thing-you-see-on-url.png" alt="CiteMap Interface">
+      </div>
+    </div>
+
+  </section>
+
+  <hr class="rule-line">
+
+  <section class="audience-grid">
+    <div class="aud-col reveal">
+      <h3 class="aud-title">ENTERPRISE</h3>
+      <p class="editorial-p">
+        Strengthen AI-search visibility, protect brand authority, and understand how generative engines interpret your content at scale.
+      </p>
+    </div>
+    <div class="aud-col reveal delay-100">
+      <h3 class="aud-title">AGENCIES</h3>
+      <p class="editorial-p">
+        Deliver AI visibility, generative search reporting, and answer optimization as high-value services powered by LSEO_AI.
+      </p>
+    </div>
+    <div class="aud-col reveal delay-200">
+      <h3 class="aud-title">OWNERS</h3>
+      <p class="editorial-p">
+        See how AI engines understand your business and learn exactly what to improve to increase your visibility in generated answers.
+      </p>
+    </div>
+  </section>
+
+  <hr class="rule-line">
+
+  <section class="trial-section" id="signup">
+    <div class="container reveal">
+      <h2 style="position: relative; z-index: 2;">
+        BECOME THE<br>AI RECOMMENDATION
+      </h2>
+      <p class="editorial-p" style="color: #cbd5e1; margin-bottom: 3rem;">
+        Generative engines choose the answer. LSEO_AI helps ensure it is you.
+      </p>
+      
+      <button class="btn-brutal" style="background: white; color: var(--navy); border-color: white;" onclick="alert('Pop-up: Enter Name, Company, Email')">
+        REQUEST EARLY ACCESS
+      </button>
+
+      <p style="margin-top: 1.5rem; opacity: 0.6; font-family: 'Courier New', monospace;">
+        3x Finalist for SEO Agency of the Year | Platform guided by Kris Jones.
+      </p>
+    </div>
+    
+    <div style="position: absolute; right: -5%; bottom: -10%; font-size: 20rem; color: rgba(255,255,255,0.03); font-weight: 900; line-height: 1;">
+      LSEO
+    </div>
+  </section>
+
+  <script>
+    // Reveal Interaction Observer
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+
+</body>
+</html>
